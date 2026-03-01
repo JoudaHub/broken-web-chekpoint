@@ -1,0 +1,641 @@
+/* 
+    ============================================
+    CSS RESET AND BASE STYLES
+    ============================================
+*/
+
+/* 
+    Universal Selector Reset
+    Removes default browser margins and padding from all elements
+    box-sizing: border-box ensures padding and borders are included in element width
+    This prevents layout issues and makes sizing more predictable
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+    Body Element Styling
+    Sets up the main page container with fonts, colors, and layout
+*/
+body {
+    /* 
+        Font Stack
+        Uses system fonts for better performance and native look
+        Falls back through multiple fonts if one isn't available
+    */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    
+    /* 
+        Line Height
+        Sets spacing between lines of text for better readability
+        1.6 means 1.6x the font size
+    */
+    line-height: 1.6;
+    
+    /* 
+        Text Color
+        Dark gray (#333) provides good contrast on light backgrounds
+    */
+    color: #333;
+    
+    /* 
+        Animated Gradient Background
+        Creates a colorful gradient that shifts through multiple colors:
+        - Purple (#667eea) at 0%
+        - Dark Purple (#764ba2) at 25%
+        - Pink (#f093fb) at 50%
+        - Blue (#4facfe) at 75%
+        - Cyan (#00f2fe) at 100%
+        The gradient is angled at 135 degrees (diagonal)
+    */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    
+    /* 
+        Background Size
+        Makes the gradient 4x larger than the viewport
+        This allows the gradient to shift/move during animation
+    */
+    background-size: 400% 400%;
+    
+    /* 
+        Gradient Animation
+        Applies the gradientShift animation:
+        - Duration: 15 seconds
+        - Timing: ease (smooth acceleration/deceleration)
+        - Iteration: infinite (loops forever)
+    */
+    animation: gradientShift 15s ease infinite;
+    
+    /* 
+        Padding
+        Adds space around the content (2rem = 32px)
+    */
+    padding: 2rem;
+    
+    /* 
+        Minimum Height
+        Ensures body takes up at least the full viewport height (100vh)
+        This allows vertical centering to work properly
+    */
+    min-height: 100vh;
+    
+    /* 
+        Flexbox Layout
+        Makes body a flex container to center content both horizontally and vertically
+    */
+    display: flex;
+    align-items: center;      /* Centers content vertically */
+    justify-content: center;  /* Centers content horizontally */
+}
+
+/* 
+    Gradient Animation Keyframes
+    Defines the animation that shifts the gradient background position
+    Creates a smooth, continuous color-shifting effect
+*/
+@keyframes gradientShift {
+    /* Start position: gradient positioned at left-center */
+    0% {
+        background-position: 0% 50%;
+    }
+    /* Middle position: gradient shifted to right-center */
+    50% {
+        background-position: 100% 50%;
+    }
+    /* End position: returns to start (creates seamless loop) */
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 
+    ============================================
+    PRICING CONTAINER
+    ============================================
+*/
+
+/* 
+    Main Container Wrapper
+    Centers and constrains the pricing card on the page
+*/
+.pricing-container {
+    /* Takes full width of parent */
+    width: 100%;
+    
+    /* Maximum width constraint for large screens */
+    max-width: 1200px;
+    
+    /* Centers the container horizontally */
+    margin: 0 auto;
+    
+    /* Flexbox for centering child elements */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 
+    ============================================
+    PRICING CARD
+    ============================================
+*/
+
+/* 
+    Card Container
+    The main white card that contains all pricing information
+*/
+.pricing-card {
+    /* White background for contrast against colorful background */
+    background-color: #fff;
+    
+    /* Rounded corners for modern, friendly appearance */
+    border-radius: 12px;
+    
+    /* 
+        Box Shadow (Multiple Layers)
+        Creates depth and elevation effect:
+        - First shadow: larger, softer shadow
+        - Second shadow: smaller, sharper shadow
+        Together they create a realistic floating effect
+    */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+    
+    /* Internal spacing inside the card */
+    padding: 2rem;
+    
+    /* Responsive width: full width on small screens */
+    width: 100%;
+    
+    /* Maximum width to prevent card from being too wide */
+    max-width: 350px;
+    
+    /* Flexbox column layout stacks children vertically */
+    display: flex;
+    flex-direction: column;
+    
+    /* 
+        Gap Property
+        Adds consistent spacing between flex children
+        Better than margins because it's more predictable
+    */
+    gap: 1.5rem;
+    
+    /* 
+        Smooth Transitions
+        Animates transform and box-shadow changes over 0.3 seconds
+        Creates smooth hover effects
+    */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 
+    Card Hover Effect
+    When user hovers over the card, it lifts up slightly
+    This provides visual feedback and makes the card feel interactive
+*/
+.pricing-card:hover {
+    /* Moves card up by 4px */
+    transform: translateY(-4px);
+    
+    /* Increases shadow for more dramatic lift effect */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15), 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 
+    ============================================
+    PRICING HEADER SECTION
+    ============================================
+*/
+
+/* 
+    Header Container
+    Contains the plan title and price information
+*/
+.pricing-header {
+    /* Centers all text content */
+    text-align: center;
+    
+    /* Adds space below header before features section */
+    padding-bottom: 1.5rem;
+    
+    /* Visual separator line between header and features */
+    border-bottom: 2px solid #f0f0f0;
+}
+
+/* 
+    Plan Title
+    The name of the pricing plan (e.g., "Basic Plan")
+*/
+.pricing-title {
+    /* Large, prominent font size */
+    font-size: 1.75rem;
+    
+    /* Bold weight for emphasis */
+    font-weight: 700;
+    
+    /* Very dark gray, almost black for strong contrast */
+    color: #1a1a1a;
+    
+    /* Space below title before price */
+    margin-bottom: 1rem;
+}
+
+/* 
+    Price Container
+    Flexbox container that aligns price amount and period horizontally
+*/
+.pricing-price {
+    /* Flexbox for horizontal alignment */
+    display: flex;
+    
+    /* 
+        Baseline Alignment
+        Aligns text along the baseline (bottom of text)
+        Makes price and "/month" align nicely even with different font sizes
+    */
+    align-items: baseline;
+    
+    /* Centers the price horizontally */
+    justify-content: center;
+    
+    /* Small gap between price amount and period */
+    gap: 0.5rem;
+}
+
+/* 
+    Price Amount
+    The dollar amount (e.g., "$9.99")
+*/
+.price-amount {
+    /* Very large font size to make price prominent */
+    font-size: 2.5rem;
+    
+    /* Bold weight for emphasis */
+    font-weight: 700;
+    
+    /* Green color (#10b981) - commonly used for pricing to convey value */
+    color: #10b981;
+}
+
+/* 
+    Price Period
+    The billing period text (e.g., "/month")
+*/
+.price-period {
+    /* Smaller font size than the amount */
+    font-size: 1rem;
+    
+    /* Medium gray color - less prominent than the amount */
+    color: #6b7280;
+    
+    /* Normal weight - not bold */
+    font-weight: 400;
+}
+
+/* 
+    ============================================
+    PRICING FEATURES SECTION
+    ============================================
+*/
+
+/* 
+    Features Container
+    Wraps the list of features included in the plan
+*/
+.pricing-features {
+    /* 
+        Flex Grow
+        Allows this section to take up available space
+        Pushes the footer/button to the bottom of the card
+    */
+    flex: 1;
+}
+
+/* 
+    Features List
+    Unordered list containing all feature items
+*/
+.features-list {
+    /* Removes default bullet points */
+    list-style: none;
+    
+    /* Flexbox for vertical stacking */
+    display: flex;
+    flex-direction: column;
+    
+    /* Consistent spacing between feature items */
+    gap: 0.75rem;
+}
+
+/* 
+    Individual Feature Item
+    Each list item representing one feature
+*/
+.feature-item {
+    /* Flexbox for horizontal alignment of icon and text */
+    display: flex;
+    
+    /* Vertically centers icon and text */
+    align-items: center;
+    
+    /* Space between checkmark icon and feature text */
+    gap: 0.75rem;
+    
+    /* Vertical padding for each item */
+    padding: 0.5rem 0;
+    
+    /* Standard readable font size */
+    font-size: 1rem;
+    
+    /* Dark gray text color */
+    color: #374151;
+}
+
+/* 
+    Feature Checkmark Icon
+    The green checkmark (✓) that appears before each feature
+*/
+.feature-icon {
+    /* Green color matching the price color for consistency */
+    color: #10b981;
+    
+    /* Bold weight to make checkmark stand out */
+    font-weight: bold;
+    
+    /* Slightly larger than text for visibility */
+    font-size: 1.25rem;
+    
+    /* 
+        Prevents icon from shrinking
+        Ensures icon maintains size even if text wraps
+    */
+    flex-shrink: 0;
+    
+    /* Fixed dimensions for consistent icon size */
+    width: 24px;
+    height: 24px;
+    
+    /* Flexbox to center the checkmark within its container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 
+    ============================================
+    PRICING FOOTER SECTION
+    ============================================
+*/
+
+/* 
+    Footer Container
+    Contains the call-to-action button at the bottom of the card
+*/
+.pricing-footer {
+    /* Space above footer, separating it from features */
+    padding-top: 1rem;
+    
+    /* Visual separator line above the button */
+    border-top: 2px solid #f0f0f0;
+}
+
+/* 
+    ============================================
+    BUTTON STYLES
+    ============================================
+*/
+
+/* 
+    Base Button Styles
+    Common styles applied to all buttons
+    Can be extended with modifier classes (e.g., .btn-primary)
+*/
+.btn {
+    /* Full width of parent container */
+    width: 100%;
+    
+    /* 
+        Padding
+        Vertical: 0.875rem (14px)
+        Horizontal: 1.5rem (24px)
+        Creates comfortable clickable area
+    */
+    padding: 0.875rem 1.5rem;
+    
+    /* Standard readable font size */
+    font-size: 1rem;
+    
+    /* Semi-bold weight for emphasis */
+    font-weight: 600;
+    
+    /* Removes default browser button border */
+    border: none;
+    
+    /* Rounded corners for modern appearance */
+    border-radius: 8px;
+    
+    /* 
+        Cursor Style
+        Shows pointer cursor on hover to indicate clickability
+        Critical for user experience
+    */
+    cursor: pointer;
+    
+    /* 
+        Smooth Transitions
+        Animates all property changes over 0.2 seconds
+        Makes hover/active states feel smooth
+    */
+    transition: all 0.2s ease;
+    
+    /* Centers text within button */
+    text-align: center;
+    
+    /* Allows button to behave like inline-block element */
+    display: inline-block;
+    
+    /* Removes any text decoration (like underlines) */
+    text-decoration: none;
+    
+    /* 
+        Positioning Context
+        Allows z-index to work properly
+        Ensures button appears above other elements if needed
+    */
+    position: relative;
+    z-index: 1;
+}
+
+/* 
+    Primary Button Variant
+    The main call-to-action button style
+*/
+.btn-primary {
+    /* Blue background color - commonly used for primary actions */
+    background-color: #2563eb;
+    
+    /* White text for contrast against blue background */
+    color: #ffffff;
+}
+
+/* 
+    Button Hover State
+    Styles applied when user hovers over the button
+    Provides visual feedback that button is interactive
+*/
+.btn-primary:hover {
+    /* Darker blue on hover for visual feedback */
+    background-color: #1d4ed8;
+    
+    /* Slight upward movement creates "lift" effect */
+    transform: translateY(-1px);
+    
+    /* Blue shadow that matches button color */
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+}
+
+/* 
+    Button Active State
+    Styles applied when button is being clicked/pressed
+    Provides tactile feedback
+*/
+.btn-primary:active {
+    /* Returns to original position (no lift) */
+    transform: translateY(0);
+    
+    /* Smaller shadow for "pressed down" effect */
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+/* 
+    Button Focus State
+    Styles applied when button receives keyboard focus
+    Critical for accessibility - helps keyboard users see focus
+*/
+.btn-primary:focus {
+    /* Blue outline matching button color */
+    outline: 2px solid #2563eb;
+    
+    /* Space between outline and button edge */
+    outline-offset: 2px;
+}
+
+/* 
+    ============================================
+    RESPONSIVE DESIGN - MEDIA QUERIES
+    ============================================
+*/
+
+/* 
+    Tablet and Small Desktop Breakpoint
+    Applies styles when screen width is 768px or less
+    Typically targets tablets in portrait mode
+*/
+@media (max-width: 768px) {
+    /* Reduces body padding on smaller screens */
+    body {
+        padding: 1rem;
+    }
+    
+    /* 
+        Card Adjustments
+        Allows card to use full width on smaller screens
+        Reduces padding to maximize space
+    */
+    .pricing-card {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+    
+    /* Slightly smaller title for better fit */
+    .pricing-title {
+        font-size: 1.5rem;
+    }
+    
+    /* Slightly smaller price amount */
+    .price-amount {
+        font-size: 2rem;
+    }
+}
+
+/* 
+    Mobile Breakpoint
+    Applies styles when screen width is 480px or less
+    Typically targets mobile phones
+*/
+@media (max-width: 480px) {
+    /* Further reduces card padding for mobile */
+    .pricing-card {
+        padding: 1.25rem;
+    }
+    
+    /* Smaller title for mobile screens */
+    .pricing-title {
+        font-size: 1.25rem;
+    }
+    
+    /* Smaller price amount for mobile */
+    .price-amount {
+        font-size: 1.75rem;
+    }
+    
+    /* Slightly smaller feature text for better fit */
+    .feature-item {
+        font-size: 0.9rem;
+    }
+}
+
+/* 
+    ============================================
+    ACCESSIBILITY FEATURES
+    ============================================
+*/
+
+/* 
+    Reduced Motion Preference
+    Respects user's system preference for reduced motion
+    Some users experience motion sickness or prefer less animation
+*/
+@media (prefers-reduced-motion: reduce) {
+    /* Removes transitions for users who prefer reduced motion */
+    .pricing-card,
+    .btn {
+        transition: none;
+    }
+}
+
+/* 
+    ============================================
+    PRINT STYLES
+    ============================================
+*/
+
+/* 
+    Print Media Query
+    Styles applied when page is printed
+    Optimizes appearance for printed documents
+*/
+@media print {
+    /* 
+        Card Print Styles
+        Removes shadow (doesn't print well)
+        Adds border for definition when printed
+    */
+    .pricing-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    /* 
+        Hide Button
+        Buttons aren't functional in print
+        Hides them to save ink and space
+    */
+    .btn {
+        display: none;
+    }
+}
+

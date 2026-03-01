@@ -1,0 +1,144 @@
+<!-- 
+    HTML Document Declaration
+    This tells the browser we're using HTML5, the latest version of HTML
+-->
+<!DOCTYPE html>
+
+<!-- 
+    Root HTML Element
+    lang="en" specifies the language as English for accessibility and SEO
+-->
+<html lang="en">
+<head>
+    <!-- 
+        Character Encoding
+        UTF-8 ensures all characters (including special symbols) display correctly
+    -->
+    <meta charset="UTF-8">
+    
+    <!-- 
+        Viewport Meta Tag
+        Makes the page responsive by setting the viewport width to device width
+        and initial zoom level to 1.0 (no zoom)
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 
+        Page Title
+        Appears in browser tab and search engine results
+    -->
+    <title>Pricing Card - Basic Plan</title>
+    
+    <!-- 
+        External Stylesheet Link
+        Links to the CSS file that contains all styling rules
+    -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 
+        Main Container
+        Semantic HTML5 element that wraps the main content of the page
+        Helps with accessibility and SEO
+    -->
+    <main class="pricing-container">
+        <!-- 
+            Pricing Card Article
+            Semantic HTML5 element representing a self-contained pricing card component
+            Can be reused multiple times for different plans
+        -->
+        <article class="pricing-card">
+            <!-- 
+                Card Header Section
+                Contains the plan title and pricing information
+                Semantic header element improves document structure
+            -->
+            <header class="pricing-header">
+                <!-- 
+                    Plan Title
+                    h2 is a heading level 2, creating proper document hierarchy
+                -->
+                <h2 class="pricing-title">Basic Plan</h2>
+                
+                <!-- 
+                    Pricing Display
+                    Paragraph element containing the price breakdown
+                -->
+                <p class="pricing-price">
+                    <!-- 
+                        Price Amount
+                        Large, prominent display of the dollar amount
+                    -->
+                    <span class="price-amount">$9.99</span>
+                    
+                    <!-- 
+                        Price Period
+                        Smaller text showing the billing period (per month)
+                    -->
+                    <span class="price-period">/month</span>
+                </p>
+            </header>
+            
+            <!-- 
+                Features Section
+                Semantic section element containing the list of plan features
+            -->
+            <section class="pricing-features">
+                <!-- 
+                    Features List
+                    Unordered list (ul) containing all the features included in this plan
+                -->
+                <ul class="features-list">
+                    <!-- 
+                        Feature Item 1
+                        Each list item (li) represents one feature
+                        Contains a checkmark icon and feature description
+                    -->
+                    <li class="feature-item">
+                        <!-- Checkmark icon for visual indication -->
+                        <span class="feature-icon">✓</span>
+                        <!-- Feature description text -->
+                        <span>1 GB Storage</span>
+                    </li>
+                    
+                    <!-- Feature Item 2: Basic Support -->
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Basic Support</span>
+                    </li>
+                    
+                    <!-- Feature Item 3: Core Features -->
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>All Core Features</span>
+                    </li>
+                </ul>
+            </section>
+            
+            <!-- 
+                Card Footer Section
+                Contains the call-to-action button
+                Semantic footer element for the card's footer content
+            -->
+            <footer class="pricing-footer">
+                <!-- 
+                    Call-to-Action Button
+                    - type="button" prevents form submission if inside a form
+                    - aria-label provides accessible text for screen readers
+                    - btn-primary class applies primary button styling
+                -->
+                <button class="btn btn-primary" type="button" aria-label="Start your free trial">
+                    Start Trial
+                </button>
+            </footer>
+        </article>
+    </main>
+    
+    <!-- 
+        External JavaScript File
+        Loads the JavaScript file that handles button interactions
+        Placed before closing body tag for better page load performance
+    -->
+    <script src="script.js"></script>
+</body>
+</html>
